@@ -7,6 +7,7 @@ using Ecommerce.Application.Common.Interfaces;
 using Ecommerce.Application.Common.Models;
 using Ecommerce.Application.Dto.Products;
 using Ecommerce.Domain.Entities;
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 
 namespace Ecommerce.Infrastructure.Services
@@ -14,10 +15,12 @@ namespace Ecommerce.Infrastructure.Services
     public class ProductService : IProductService
     {
         private readonly IApplicationDbContext _context;
+        private readonly IValidator<CreateProductRequest> _validator;
 
-        public ProductService(IApplicationDbContext context)
+        public ProductService(IApplicationDbContext context, IValidator<CreateProductRequest> validator)
         {
             _context = context;
+            _validator = validator;
         }
 
         public async Task<PagedResult<ProductDto>> GetProductsAsync(ProductQueryParams queryParams, CancellationToken ct = default)

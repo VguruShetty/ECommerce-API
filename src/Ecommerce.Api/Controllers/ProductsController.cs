@@ -1,6 +1,8 @@
 ﻿using Ecommerce.Application.Common.Interfaces;
 using Ecommerce.Application.Common.Models;
 using Ecommerce.Application.Dto.Products;
+using Ecommerce.Domain.Entities;
+using Ecommerce.Domain.Exceptions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -31,7 +33,12 @@ namespace Ecommerce.Api.Controllers
         public async Task<IActionResult> GetById(Guid id, CancellationToken ct)
         {
             var product = await _productService.GetProductByIdAsync(id, ct);
-            return product is not null ? Ok(product) : NotFound(new { message = $"Product with ID {id} not found." });
+            if (product is null)
+            {
+                throw new NotFoundException(nameof(Product), id);
+            }
+
+            return Ok(product);
         }
 
         [HttpPost]

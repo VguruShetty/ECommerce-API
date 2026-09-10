@@ -15,12 +15,12 @@ namespace Ecommerce.Application.Common.Interfaces
         Task<ProductDto> CreateProductAsync(CreateProductRequest request, CancellationToken ct = default);
     }
     public record CreateProductRequest(
-        string Name,
-        string Description,
-        string Sku,
-        decimal Price,
-        int StockQuantity,
-        int CategoryId,
-        string? ImageUrl
-    );
+    string Name,
+    string? Description, // Nullable allows null or omitting it in JSON
+    string Sku,
+    decimal Price,
+    int StockQuantity,
+    int CategoryId,
+    string? ImageUrl
+);
 }

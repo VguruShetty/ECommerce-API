@@ -22,6 +22,7 @@ namespace Ecommerce.Infrastructure
                 options.UseSqlServer(connectionString));
             services.AddScoped<IApplicationDbContext>(provider => provider.GetRequiredService<ApplicationDbContext>());
             services.AddScoped<IProductService, ProductService>();
+            services.AddScoped<ICategoryService, CategoryService>();
             return services;
         }
     }
