@@ -9,7 +9,7 @@ namespace Ecommerce.Domain.Entities
 {
     public class Order : BaseEntity<Guid>
     {
-        public Guid Id { get; set; }
+        public Guid UserId { get; set; }
         public string OrderNumber { get; set; } = string.Empty;
         public decimal TotalAmount { get; set; }
         public OrderStatus Status { get; set; } = OrderStatus.Pending;
